@@ -437,7 +437,7 @@ function renderPublic(p){
   var gr={}, order=[]; (p.rules||[]).forEach(function(r){if(!gr[r.group]){gr[r.group]=[];order.push(r.group)}gr[r.group].push(r.text)});
   $('rules').innerHTML=order.map(function(k){return '<div class="rcard"><h3>'+esc(k.replace(/^SV · /,''))+'</h3><ul>'+gr[k].map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul></div>'}).join('');
   // thông báo: chỉ hiện cái đã đến ngày, mới nhất trước (mở sẵn cái mới nhất); mỗi thông báo có nút dẫn tới đúng mục
-  var ns=(p.notices||[]).filter(function(n){return !n.date||dt(n.date)<=t}).sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0});
+  var ns=(p.notices||[]).filter(function(n){return !n.date||dt(n.date)<=t}).sort(function(a,b){var x=(pillOf(b)?'1':'0')+(b.date||''),y=(pillOf(a)?'1':'0')+(a.date||'');return x<y?-1:x>y?1:0}); // việc đang mở lên đầu
   var nd=function(n,i){return '<details'+(i===0?' open':'')+'><summary><span>'+esc(n.title)+pillOf(n)+(n.date?' <span class="hint" style="font-weight:500">· '+d(n.date)+'</span>':'')+'</span></summary><div class="b">'+linkify(n.body)+'</div>'+goBtn(n)+'</details>'};
   $('nt').className=''; $('nt').innerHTML=ns.length?ns.slice(0,3).map(nd).join('')+(ns.length>3?'<details><summary><span class="muted">Thông báo cũ hơn ('+(ns.length-3)+')</span></summary><div style="margin-top:10px">'+ns.slice(3).map(function(n){return nd(n,1)}).join('')+'</div></details>':''):'<span class="skel">Chưa có thông báo.</span>';
   $('faq').className=''; $('faq').innerHTML=(p.faq||[]).map(function(f){return '<details><summary><span>'+esc(f.q)+'</span></summary><div class="b">'+linkify(f.a)+'</div></details>'}).join('')||'<span class="skel">Đang cập nhật.</span>';
