@@ -130,6 +130,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 .photo{margin-top:18px;text-align:center}
 .photo img{max-width:100%;max-height:600px;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+.gal .it{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.gal .th{aspect-ratio:4/5;background:#F3EFE6;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.gal .th img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .cap{padding:7px 8px;font-size:11.5px;color:var(--mute);word-break:break-all;line-height:1.35}
+.gal .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.gal .tag.frame{background:#DDF3E8;color:var(--ok)}.gal .tag.goc{background:#FCEFD3;color:#8A5A00}.gal .tag.studio{background:#E8EDF8;color:var(--navy)}
+.gal button{margin:0 8px 8px;padding:6px 8px;font-size:12px}
 .box{background:#FFFAEE;border:1px dashed var(--gold);border-radius:14px;padding:18px;margin-top:18px}
 .box > b{color:var(--navy);font-size:16px}
 .opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
@@ -325,7 +333,7 @@ function renderPublic(p){
   sel.innerHTML=opts; sel.value=PICK;
   renderSessions();
   $('khoa').innerHTML=(p.khoa||[]).length?p.khoa.map(function(k){return '<tr><td><b>'+esc(k.name)+'</b></td><td>'+(k.lich?esc(k.lich):'<span class="skel">Đang xếp lịch</span>')+'</td><td>'+(k.han?dd(k.han):'')+'</td></tr>'}).join(''):'<tr><td colspan="3" class="skel">Đang cập nhật danh sách khoa</td></tr>';
-  $('studio').textContent='📍 '+(e.studio||''); $('gio').textContent='⏰ '+(e.gio||''); if(e.map)$('map').href=e.map; else $('map').style.display='none';
+  $('studio').innerHTML=e.map?'<a href="'+esc(e.map)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted">📍 '+esc(e.studio||'Xem bản đồ')+'</a>':'📍 '+esc(e.studio||''); $('gio').textContent='⏰ '+(e.gio||''); if(e.map)$('map').href=e.map; else $('map').style.display='none';
   // quy trình
   $('proc').innerHTML=(p.timeline||[]).map(function(x,i){var s=dt(x.start),en=dt(x.end),c=t>en?'past':(t>=s?'now':'');
     var dl=x.start===x.end?dd(x.start):dd(x.start)+' → '+dd(x.end);
@@ -356,7 +364,7 @@ function renderSessions(){
   $('sessions').innerHTML=keys.map(function(k){var past=dt(k)<t;
     return '<div class="day"><div class="dayH'+(past?' past':'')+'"><b>'+dd(k)+'</b><span>'+(past?'Đã diễn ra':days[k].length+' buổi')+'</span></div>'+days[k].map(function(s){
       var kc=s.khoa.length?s.khoa.map(function(x){return '<span class="kc'+(PICK&&x.code===PICK?' hl':'')+'">'+esc(x.name)+'</span>'}).join(''):'<span class="muted">'+(s.note?'':'Đang xếp khoa')+'</span>';
-      return '<div class="ses"><div class="t">'+esc(s.buoi)+'<small>'+esc(s.gio||p.ev.gio||'')+'</small></div><div>'+kc+(s.note?'<div class="nt">ℹ️ '+esc(s.note)+'</div>':'')+'<div class="pl">📍 '+esc(s.place||'')+'</div></div><div>'+(s.map?'<a class="btn ghost sm" href="'+esc(s.map)+'" target="_blank" rel="noopener">Bản đồ</a>':'')+'</div></div>'}).join('')+'</div>'}).join('');
+      return '<div class="ses"><div class="t">'+esc(s.buoi)+'<small>'+esc(s.gio||p.ev.gio||'')+'</small></div><div>'+kc+(s.note?'<div class="nt">ℹ️ '+esc(s.note)+'</div>':'')+'<div class="pl">'+(s.map?'<a href="'+esc(s.map)+'" target="_blank" rel="noopener" style="color:inherit">📍 '+esc(s.place||'Xem bản đồ')+'</a>':'📍 '+esc(s.place||''))+'</div></div><div>'+(s.map?'<a class="btn ghost sm" href="'+esc(s.map)+'" target="_blank" rel="noopener">📍 Chỉ đường</a>':'')+'</div></div>'}).join('')+'</div>'}).join('');
 }
 function pickKhoa(v){PICK=v;renderSessions();
   if(!v){$('khoaRes').textContent='';return}
@@ -394,6 +402,12 @@ function renderMe(v,msg){
     h+='<div style="margin-top:12px"><button class="btn" id="btnFb" onclick="sendFb()" disabled>Gửi phản hồi</button></div></div>';
   } else if(v.hasFrame&&!v.chot){
     h+='<div class="info">Cổng góp ý chưa mở. Đợt 1: '+dd(e.fb1[0])+' · Đợt 2: '+dd(e.fb2[0])+'.</div>';
+  } else if(v.round&&!v.hasFrame&&!v.chot&&(v.hasGoc||v.studio)){
+    h+='<div class="info">Đang mở góp ý đợt '+v.round+' nhưng ảnh gắn khung của bạn chưa sẵn sàng. BTC sẽ cập nhật sớm – bạn quay lại trang này để kiểm tra và góp ý.</div>';
+  }
+  // thư mục ảnh của SV
+  if(v.hasFolder||v.hasGoc||v.hasFrame){
+    h+='<div class="box"><b>📁 Ảnh của bạn</b><div class="hint">Toàn bộ ảnh BTC đang lưu cho bạn (ảnh chụp tại studio, ảnh đã chọn, ảnh gắn khung). Bấm “Tải” để lưu về máy.</div><div id="gal" class="gal"><div class="hint">Đang tải danh sách ảnh…</div></div></div>';
   }
   if(v.chot)h+='<div class="okmsg">✅ Ảnh của bạn đã được chốt để trình chiếu tại lễ. Hẹn gặp bạn '+dd(e.ngayLe)+'!</div>';
   // nộp online
@@ -401,6 +415,8 @@ function renderMe(v,msg){
     h+='<div class="box"><b>'+(v.hasGoc?'Thay ảnh đã nộp':'Nộp ảnh online')+'</b><div class="hint">Ảnh bán thân, rõ mặt, nền trắng hoặc xanh dương, áo sơ mi trắng, tối thiểu 1080 × 1350 px. Hạn chót: hết '+dd(e.hanNop)+'.</div>';
     h+='<input type="file" id="upFile" accept="image/*" style="margin-top:12px" onchange="prevUp(this)"><div id="upPrev" class="photo"></div>';
     h+='<div style="margin-top:12px"><button class="btn" id="btnUp" onclick="sendUp()" disabled>Gửi ảnh</button></div></div>';
+  } else if(v.studio&&!v.hasGoc){
+    h+='<div class="okmsg">📸 Bạn đã check-in chụp tại studio. BTC đang xử lý ảnh bạn chọn – ảnh sẽ hiện trong mục “Ảnh của bạn”.</div>';
   } else if(!v.hasGoc&&!v.img){
     h+='<div class="info">'+(PUB&&PUB.gates&&!PUB.gates.online?'Cổng nộp ảnh online đã đóng. ':'')+'Bạn chưa có ảnh. Vui lòng đến chụp theo lịch của khoa hoặc liên hệ BTC.</div>';
   } else if(v.hasGoc&&!v.hasFrame){
@@ -408,7 +424,17 @@ function renderMe(v,msg){
   }
   h+='<div class="err" id="err2"></div><div style="margin-top:18px"><button class="btn ghost sm" onclick="logout()">Tra cứu MSSV khác</button></div>';
   $('me').innerHTML=h; $('me').style.display='block';
+  if($('gal'))loadGal();
 }
+var GAL_TAG={frame:'Ảnh gắn khung',goc:'Ảnh đã chọn',studio:'Ảnh chụp studio'};
+function loadGal(){var m=ME&&ME.mssv;
+  call('listPhotos',[m,AUTH]).then(function(x){if(!ME||ME.mssv!==m||!$('gal'))return;
+    if(!x.items.length){$('gal').innerHTML='<div class="hint" style="grid-column:1/-1">'+(x.folder?'Thư mục ảnh của bạn đã được tạo nhưng chưa có ảnh. Ảnh sẽ hiện ở đây ngay khi BTC lưu vào.':'Chưa có ảnh.')+'</div>';return}
+    $('gal').innerHTML=x.items.map(function(it,i){return '<div class="it"><div class="th">'+(it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'🖼️')+'</div><div class="cap"><span class="tag '+it.kind+'">'+GAL_TAG[it.kind]+'</span><br>'+esc(it.name)+'</div><button class="btn ghost sm" id="gf'+i+'" onclick="dlFile(\''+it.id+'\',\'gf'+i+'\')">⬇️ Tải</button></div>'}).join('');
+  }).catch(function(e){if($('gal'))$('gal').innerHTML='<div class="hint" style="grid-column:1/-1">Không tải được danh sách ảnh: '+esc(e.message)+'</div>'})}
+function dlFile(id,btn){busy(btn,true,'Đang tải…');err2('');
+  call('getFile',[ME.mssv,AUTH,id]).then(function(x){busy(btn,false);var a=document.createElement('a');a.href=x.data;a.download=x.name;document.body.appendChild(a);a.click();a.remove()})
+  .catch(function(e){busy(btn,false);err2(e.message)})}
 function err2(m){var x=$('err2');if(!x)return;x.textContent=m||'';x.style.display=m?'block':'none'}
 function logout(){ME=null;AUTH='';$('me').style.display='none';$('loginBox').style.display='';$('auth').value='';try{localStorage.removeItem('me')}catch(e){}}
 function pick(ok){FB.ok=ok;$('oOk').className='opt'+(ok?' sel':'');$('oFix').className='opt'+(!ok?' sel':'');$('fixBox').style.display=ok?'none':'block';$('btnFb').disabled=false}
