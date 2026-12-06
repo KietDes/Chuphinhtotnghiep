@@ -219,6 +219,55 @@ details.more[open]>summary{margin-bottom:14px}
   .tab{min-width:0;flex:1 1 30%;padding:9px 10px;font-size:13.5px}
   details.more{padding:14px 16px}
 }
+/* ---- v2.2: luồng 3 bước, tab khóa theo thời gian, thông tin đủ cột, nút trong thông báo ---- */
+.tab:disabled{opacity:.48;cursor:not-allowed;background:#F3F1EC;border-style:dashed;filter:grayscale(.6)}
+.tab .tt{display:block}
+.tab small.on:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px;box-shadow:0 0 0 3px rgba(30,142,90,.18)}
+.when{background:#FFFAEE;border:1px solid #F0E2B8;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.stepper{list-style:none;display:flex;gap:6px;margin:0 0 16px;padding:0;counter-reset:s}
+.stepper li{flex:1;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--mute);background:#F6F3EA;border-radius:999px;padding:6px 10px 6px 6px}
+.stepper i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #D8CDB2;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.stepper li.cur{background:#E8EDF8;color:var(--navy)}.stepper li.cur i{background:var(--navy);border-color:var(--navy);color:#fff}
+.stepper li.done{color:var(--ok);background:#E7F6EE}.stepper li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.stp{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#FFFDF8}
+.stH{font-weight:800;color:var(--navy);font-size:15.5px;margin-bottom:10px}
+.stH small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.vf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7F6EE;color:var(--ok);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.vf b{color:var(--ink)}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0;margin-left:auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.fgrid label{margin-top:8px}
+.fgrid .wide{grid-column:1/-1}
+select.inp{width:100%;padding:12px 14px;border:1.5px solid #DCD3BC;border-radius:12px;font:inherit;background:#FFFDF8;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8A7D5C 50%),linear-gradient(135deg,#8A7D5C 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+input.ro{background:#F3F1EC;color:var(--mute)}
+input.chg,select.chg{border-color:#D97706;background:#FFFBEB}
+.chgN{background:#FEF3C7;color:#92400E;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:10px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.specs span{background:#E8EDF8;color:var(--navy);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.drop{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed #CDBF97;border-radius:14px;background:#fff;padding:20px 12px;cursor:pointer;text-align:center;margin:0!important;color:var(--navy)!important;font-size:15.5px!important;font-weight:800!important}
+.drop small{font-weight:500;color:var(--mute);font-size:12.5px}
+.drop:hover{border-color:var(--navy);background:#F7F9FE}
+.drop.sm{padding:12px;font-size:14px!important}
+.drop.has{border-style:solid;border-color:var(--ok);background:#F2FBF6}
+.opt.off{opacity:.45;pointer-events:none}
+.doneCard{text-align:center;background:#F2FBF6;border:1px solid #BFE6D0;border-radius:16px;padding:24px 16px}
+.doneCard .big{font-size:42px;line-height:1}
+.doneCard b{display:block;font-size:17px;color:var(--ok);margin:8px 0 4px}
+.doneCard .actions{justify-content:center}
+.ngo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:1px}
+.pill.on{background:#DDF3E8;color:var(--ok)}.pill.lock{background:#F3F1EC;color:var(--mute)}.pill.off{background:#F3F1EC;color:#9CA3AF}
+.qa .btn.off{opacity:.55}
+@media(max-width:860px){
+  .heroBtns{display:none}
+  body.typing .fab{display:none}
+}
+@media(max-width:600px){
+  .fgrid{grid-template-columns:1fr}
+  .stepper li{font-size:11.5px;padding:5px 7px 5px 5px;gap:5px}
+  .stepper i{width:20px;height:20px}
+  .tab small{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -249,8 +298,8 @@ details.more[open]>summary{margin-bottom:14px}
     <p class="desc">Mỗi bạn chỉ cần 01 ảnh để trình chiếu tại lễ.</p>
     <div class="quick">
       <div class="qa"><div class="ic">📸</div><b>Chụp tại studio</b><span>Đến đúng buổi của khoa, báo MSSV để check-in, chụp ~4 phút và chọn 1 ảnh ưng ý.</span><a class="btn ghost sm" href="#lich">Xem lịch chụp</a></div>
-      <div class="qa"><div class="ic">📤</div><b>Nộp ảnh online</b><span id="qOnline">Không đến chụp được? Nộp ảnh ngay trên trang này.</span><a class="btn ghost sm" href="#nop-anh" data-tab="up">Nộp ảnh</a></div>
-      <div class="qa"><div class="ic">💬</div><b>Xem ảnh & góp ý</b><span id="qFb">Sau khi BTC gắn khung: xem ảnh, tải về và góp ý trong 24 giờ.</span><a class="btn ghost sm" href="#tra-cuu">Tra cứu ảnh</a></div>
+      <div class="qa"><div class="ic">📤</div><b>Nộp ảnh online</b><span id="qOnline">Không đến chụp được? Nộp ảnh ngay trên trang này.</span><a class="btn ghost sm" id="qUpBtn" href="#nop-anh" data-tab="up">Nộp ảnh</a></div>
+      <div class="qa"><div class="ic">💬</div><b>Xem ảnh & góp ý</b><span id="qFb">Sau khi BTC gắn khung: xem ảnh, tải về và góp ý trong 24 giờ.</span><a class="btn ghost sm" id="qFbBtn" href="#tra-cuu">Tra cứu ảnh</a></div>
     </div>
   </section>
 
@@ -283,19 +332,14 @@ details.more[open]>summary{margin-bottom:14px}
 
   <section class="card" id="nop-anh">
     <h2>Nộp ảnh & góp ý</h2>
-    <p class="desc">Gửi trực tiếp tại đây, không cần tra cứu trước – ảnh và góp ý chuyển thẳng về Ban Tổ chức.</p>
+    <p class="desc">Chọn việc cần làm. Mục chưa đến thời gian sẽ tạm khóa và <b>tự mở đúng ngày</b>.</p>
     <div class="tabs">
-      <button class="tab" id="t_up" onclick="setTab('up')">📤 Nộp ảnh online<small id="s_up">&nbsp;</small></button>
-      <button class="tab" id="t_fb1" onclick="setTab('fb1')">💬 Góp ý lần 1<small id="s_fb1">&nbsp;</small></button>
-      <button class="tab" id="t_fb2" onclick="setTab('fb2')">💬 Góp ý lần 2<small id="s_fb2">&nbsp;</small></button>
+      <button class="tab" id="t_up" onclick="setTab('up')" disabled><span class="tt">📤 Nộp ảnh</span><small id="s_up">&nbsp;</small></button>
+      <button class="tab" id="t_fb1" onclick="setTab('fb1')" disabled><span class="tt">💬 Góp ý lần 1</span><small id="s_fb1">&nbsp;</small></button>
+      <button class="tab" id="t_fb2" onclick="setTab('fb2')" disabled><span class="tt">💬 Góp ý lần 2</span><small id="s_fb2">&nbsp;</small></button>
     </div>
-    <div class="row">
-      <div><label for="fMssv">Mã số sinh viên / học viên</label><input id="fMssv" type="tel" inputmode="numeric" placeholder="VD: 924000123" autocomplete="off"></div>
-      <div><label for="fAuth">Số điện thoại đã đăng ký với khoa</label><input id="fAuth" type="text" inputmode="tel" placeholder="VD: 0912345678" autocomplete="off"></div>
-    </div>
-    <div id="pane" class="pane"><div class="skel">Đang tải…</div></div>
+    <div id="flow"><div class="skel">Đang tải…</div></div>
     <div class="err" id="fErr"></div>
-    <div id="fOk"></div>
   </section>
 
   <section class="card" id="thong-bao">
@@ -355,10 +399,8 @@ function call(fn,args){
 }
 
 /* ---------- dữ liệu công khai: hiện bản lưu trên máy trước; bản mới (< 1 phút) thì khỏi gọi máy chủ ---------- */
-(function(){var c=null;try{c=JSON.parse(localStorage.getItem('pub_cache')||'null')}catch(e){}
-  var data=c&&(c.d||(c.ev?c:null)); if(data)try{renderPublic(data)}catch(e){}
-  if(!c||!c.t||Date.now()-c.t>60000||!c.d)loadPub();})();
-function loadPub(){call('getPublic').then(function(p){renderPublic(p);try{localStorage.setItem('pub_cache',JSON.stringify({t:Date.now(),d:p}))}catch(e){}})
+var PUB_AT=0;
+function loadPub(){call('getPublic').then(function(p){PUB_AT=Date.now();renderPublic(p);try{localStorage.setItem('pub_cache',JSON.stringify({t:Date.now(),d:p}))}catch(e){}})
   .catch(function(e){if(!PUB)$('stage').textContent=e.message})}
 
 function renderPublic(p){
@@ -394,18 +436,25 @@ function renderPublic(p){
   // quy định
   var gr={}, order=[]; (p.rules||[]).forEach(function(r){if(!gr[r.group]){gr[r.group]=[];order.push(r.group)}gr[r.group].push(r.text)});
   $('rules').innerHTML=order.map(function(k){return '<div class="rcard"><h3>'+esc(k.replace(/^SV · /,''))+'</h3><ul>'+gr[k].map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul></div>'}).join('');
-  // thông báo: mới nhất trước, đóng sẵn; quá 4 cái thì gom phần cũ vào "Thông báo cũ hơn"
-  var ns=(p.notices||[]).slice().reverse(), nd=function(n){return '<details><summary><span>'+esc(n.title)+(n.date?' <span class="hint" style="font-weight:500">· '+d(n.date)+'</span>':'')+'</span></summary><div class="b">'+linkify(n.body)+'</div></details>'};
-  $('nt').className=''; $('nt').innerHTML=ns.length?ns.slice(0,4).map(nd).join('')+(ns.length>4?'<details><summary><span class="muted">Thông báo cũ hơn ('+(ns.length-4)+')</span></summary><div style="margin-top:10px">'+ns.slice(4).map(nd).join('')+'</div></details>':''):'<span class="skel">Chưa có thông báo.</span>';
+  // thông báo: chỉ hiện cái đã đến ngày, mới nhất trước (mở sẵn cái mới nhất); mỗi thông báo có nút dẫn tới đúng mục
+  var ns=(p.notices||[]).filter(function(n){return !n.date||dt(n.date)<=t}).sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0});
+  var nd=function(n,i){return '<details'+(i===0?' open':'')+'><summary><span>'+esc(n.title)+pillOf(n)+(n.date?' <span class="hint" style="font-weight:500">· '+d(n.date)+'</span>':'')+'</span></summary><div class="b">'+linkify(n.body)+'</div>'+goBtn(n)+'</details>'};
+  $('nt').className=''; $('nt').innerHTML=ns.length?ns.slice(0,3).map(nd).join('')+(ns.length>3?'<details><summary><span class="muted">Thông báo cũ hơn ('+(ns.length-3)+')</span></summary><div style="margin-top:10px">'+ns.slice(3).map(function(n){return nd(n,1)}).join('')+'</div></details>':''):'<span class="skel">Chưa có thông báo.</span>';
   $('faq').className=''; $('faq').innerHTML=(p.faq||[]).map(function(f){return '<details><summary><span>'+esc(f.q)+'</span></summary><div class="b">'+linkify(f.a)+'</div></details>'}).join('')||'<span class="skel">Đang cập nhật.</span>';
   $('fTruong').textContent=e.truong||''; $('fTen').textContent=e.ten||''; $('fLh').textContent=e.lienHe||''; $('lhSide').textContent=e.lienHe||'BTC';
   $('fAt').textContent=p.at?'Cập nhật lúc '+p.at:'';
   // nộp ảnh & góp ý
-  var fbOpen=g.fb1||g.fb2;
+  var fbOpen=g.fb1||g.fb2, qu=$('qUpBtn'), qf=$('qFbBtn');
+  qu.className='btn sm'+(g.online?'':' ghost off');qu.textContent=g.online?'📤 Nộp ảnh':(e.hanNop&&t>dt(e.hanNop)?'Đã đóng':'🔒 Chưa mở');
+  if(fbOpen){qf.className='btn sm';qf.href='#nop-anh';qf.setAttribute('data-tab',g.fb2?'fb2':'fb1');qf.textContent='💬 Góp ý ngay'}else{qf.className='btn ghost sm';qf.href='#tra-cuu';qf.removeAttribute('data-tab');qf.textContent='🔎 Tra cứu ảnh'}
   $('fabNop').innerHTML=fbOpen?'💬 Góp ý ảnh':'📤 Nộp ảnh';
   renderTabs();
   if(!ME)autoLogin();
 }
+var GO={up:['#nop-anh','up','📤 Đến mục Nộp ảnh online'],fb1:['#nop-anh','fb1','💬 Đến mục Góp ý lần 1'],fb2:['#nop-anh','fb2','💬 Đến mục Góp ý lần 2'],lich:['#lich','','🗓 Xem lịch chụp'],'tra-cuu':['#tra-cuu','','🔎 Tra cứu & tải ảnh']};
+function goBtn(n){var g=GO[n.go];if(!g)return '';var st=g[1]?gateOf(g[1]):null;
+  return '<div class="ngo"><a class="btn sm'+(st&&!st.on?' ghost':'')+'" href="'+g[0]+'"'+(g[1]?' data-tab="'+g[1]+'"':'')+'>'+g[2]+'</a>'+(st?(st.on?'<span class="pill on">● Đang mở</span>':'<span class="pill lock">'+esc(st.txt)+'</span>'):'')+'</div>'}
+function pillOf(n){var g=GO[n.go];return g&&g[1]&&gateOf(g[1]).on?'<span class="pill on">Đang mở</span>':''}
 function procNote(x,e){
   if(x.type===2)return 'Theo lịch từng khoa ở mục Lịch chụp.';
   if(/nộp ảnh online/i.test(x.name))return 'Không đến chụp được? Nộp ở mục Nộp ảnh & góp ý.';
@@ -434,14 +483,14 @@ function pickKhoa(v){PICK=v;renderSessions();
 /* ---------- tra cứu ---------- */
 function showErr(m){var x=$('err');x.textContent=m||'';x.style.display=m?'block':'none'}
 function autoLogin(){try{var s=JSON.parse(localStorage.getItem('me')||'null');if(s&&s.m&&s.a){$('mssv').value=s.m;$('auth').value=s.a;$('remember').checked=true;fillCreds(s.m,s.a)}}catch(e){}}
-function fillCreds(m,a){if(!$('fMssv').value)$('fMssv').value=m;if(!$('fAuth').value)$('fAuth').value=a}
+function fillCreds(m,a){if(!FM&&!FA){FM=m;FA=a;if($('fMssv')){$('fMssv').value=m;$('fAuth').value=a}}}
 function doLookup(){var m=$('mssv').value.replace(/\D/g,''),a=$('auth').value.trim();if(!m||!a){showErr('Vui lòng nhập MSSV và số điện thoại.');return}lookupWith(m,a)}
 function busy(id,on,txt){var b=$(id);if(!b)return;if(on){b.dataset.t=b.textContent;b.textContent=txt||'Đang xử lý…'}else if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=on}
 function lookupWith(m,a){
   showErr(''); busy('btnLook',true,'Đang tra cứu…');
   call('lookup',[m,a]).then(function(v){busy('btnLook',false);AUTH=a;
     try{if($('remember').checked)localStorage.setItem('me',JSON.stringify({m:m,a:a}));else localStorage.removeItem('me')}catch(e){}
-    $('fMssv').value=m;$('fAuth').value=a;
+    FM=m;FA=a;VF={m:m,a:a,v:v,p:phoneLike(a)};if(TAB)renderPane();
     renderMe(v)}).catch(function(e){busy('btnLook',false);showErr(e.message)});
 }
 function renderMe(v,msg){
@@ -495,59 +544,123 @@ function dlFile(id,btn){busy(btn,true,'Đang tải…');err2('');
 function dl(kind,btn){busy(btn,true,'Đang chuẩn bị ảnh…');err2('');
   call('getPhoto',[ME.mssv,AUTH,kind]).then(function(x){busy(btn,false);saveData(x)}).catch(function(e){busy(btn,false);err2(e.message)})}
 function err2(m){var x=$('err2');if(!x)return;x.textContent=m||'';x.style.display=m?'block':'none'}
-function logout(){ME=null;AUTH='';$('me').style.display='none';$('loginBox').style.display='';$('auth').value='';try{localStorage.removeItem('me')}catch(e){}}
+function logout(){ME=null;AUTH='';VF=null;FA='';if(TAB)renderPane();$('me').style.display='none';$('loginBox').style.display='';$('auth').value='';try{localStorage.removeItem('me')}catch(e){}}
 
-/* ---------- NỘP ẢNH & GÓP Ý (form trực tiếp) ---------- */
+/* ---------- NỘP ẢNH & GÓP Ý: 3 bước (xác minh → thông tin giống DS trường → gửi) ---------- */
+var HOCVI=['Cử nhân','Kỹ sư','Dược sĩ','Thạc sĩ','Tiến sĩ','Chuyên khoa I'];
+var INFO_L={name:'Họ tên',lop:'Lớp',nganh:'Ngành',hocvi:'Học vị',khoa:'Khoa',sdt:'SĐT'};
+var ISSUE_OF={name:'Sai họ tên',nganh:'Sai ngành / khoa',khoa:'Sai ngành / khoa',hocvi:'Sai học vị'};
+var VF=null, FM='', FA='';
+function phoneLike(a){var x=String(a||'').replace(/\D/g,'');return x.length>=9?x:''}
 function gateOf(t){
   var p=PUB||{ev:{fb1:['',''],fb2:['',''],hanNop:''},gates:{}}, e=p.ev, g=p.gates||{}, now=today();
-  if(t==='up'){var on=!!g.online;return {on:on,txt:on?'Đang mở · hạn '+d(e.hanNop):(e.hanNop&&now>dt(e.hanNop)?'Đã đóng ('+d(e.hanNop)+')':'Chưa mở'),end:e.hanNop}}
+  if(t==='up'){var on=!!g.online;return {on:on,txt:on?'Đang mở · hạn '+d(e.hanNop):(e.hanNop&&now>dt(e.hanNop)?'Đã đóng '+d(e.hanNop):'🔒 Chưa mở'),start:'',end:e.hanNop}}
   var r=t==='fb2'?e.fb2:e.fb1, o=!!(t==='fb2'?g.fb2:g.fb1);
-  return {on:o,txt:o?'Đang mở · đến hết '+d(r[1]):(r[0]&&now<dt(r[0])?'Mở ngày '+d(r[0]):(r[1]?'Đã đóng':'Chưa có lịch')),start:r[0],end:r[1]};
+  return {on:o,txt:o?'Đang mở · đến hết '+d(r[1]):(r[0]&&now<dt(r[0])?'🔒 Mở '+d(r[0]):(r[1]?'Đã đóng':'🔒 Chưa có lịch')),start:r[0],end:r[1]};
 }
+function openTabs(){var g=(PUB&&PUB.gates)||{};return ['fb2','fb1','up'].filter(function(t){return g[t==='up'?'online':t]})}
+function paintTabs(){['up','fb1','fb2'].forEach(function(t){var s=gateOf(t),b=$('t_'+t);$('s_'+t).textContent=s.on?'Đang mở':s.txt;$('s_'+t).className=s.on?'on':'';
+  b.disabled=!s.on;b.title=s.on?'':'Chưa đến thời gian – '+s.txt.replace('🔒 ','');b.className='tab'+(t===TAB?' sel':'')})}
 function renderTabs(){
-  ['up','fb1','fb2'].forEach(function(t){var s=gateOf(t);$('s_'+t).textContent=s.txt;$('s_'+t).className=s.on?'on':''});
-  if(!TAB_USER&&PUB){var g=PUB.gates||{},def=g.fb2?'fb2':g.fb1?'fb1':'up';if(def!==TAB){setTab(def,true);return}}
-  if(!TAB)TAB='up';
-  var s=gateOf(TAB);if(TAB+s.on+s.txt!==PANE_SIG)setTab(TAB,true);
+  var open=openTabs(), want=TAB;
+  if(!want||open.indexOf(want)<0||(!TAB_USER&&open[0]!==want))want=open[0]||'';
+  TAB=want; paintTabs();
+  var sig=want+'|'+open.join(',')+'|'+(PUB?1:0);
+  if(sig!==PANE_SIG){PANE_SIG=sig;renderPane()}
 }
-function setTab(t,auto){if(!auto)TAB_USER=true;TAB=t;FB={ok:null};['up','fb1','fb2'].forEach(function(x){$('t_'+x).className='tab'+(x===t?' sel':'')});fErr('');$('fOk').innerHTML='';renderPane()}
+function setTab(t){if(!gateOf(t).on)return;TAB_USER=true;if(t===TAB)return;TAB=t;paintTabs();renderPane()}
+function nextOpen(){var e=PUB.ev,now=today(),c=[];
+  if(e.fb1&&e.fb1[0]&&dt(e.fb1[0])>now)c.push([e.fb1[0],'Góp ý lần 1 mở '+dd(e.fb1[0])]);
+  if(e.fb2&&e.fb2[0]&&dt(e.fb2[0])>now)c.push([e.fb2[0],'Góp ý lần 2 mở '+dd(e.fb2[0])]);
+  c.sort();return c.length?c[0][1]:''}
+function fld(k,l,v,ro,wide){return '<div'+(wide?' class="wide"':'')+'><label for="i_'+k+'">'+l+'</label><input type="text" id="i_'+k+'" data-k="'+k+'" data-o="'+esc(v||'')+'" value="'+esc(v||'')+'"'+(ro?' readonly class="ro" tabindex="-1"':'')+(k==='sdt'?' inputmode="tel"':'')+'></div>'}
+function sel(k,l,opts,v){if(v&&!opts.some(function(o){return o[0]===v}))opts=[[v,v]].concat(opts);
+  return '<div><label for="i_'+k+'">'+l+'</label><select class="inp" id="i_'+k+'" data-k="'+k+'" data-o="'+esc(v||'')+'">'+(v?'':'<option value="">— Chọn —</option>')+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'}
 function renderPane(){
-  var s=gateOf(TAB), e=PUB?PUB.ev:{}, h='';PANE_SIG=TAB+s.on+s.txt;
-  if(TAB==='up'){
-    if(!s.on){h='<div class="info">Cổng nộp ảnh online '+(s.txt.indexOf('Đã đóng')===0?'đã đóng (hạn chót: hết '+dd(e.hanNop)+')':'chưa mở')+'. Cần hỗ trợ: liên hệ '+esc(e.lienHe||'BTC')+'.</div>'}
-    else{
-      h=SPEC+'<label for="upFile">Chọn ảnh của bạn</label><input type="file" id="upFile" class="file" accept="image/*" onchange="prevUp(this)"><div id="upPrev" class="photo"></div>'+
-        '<label for="upNote">Ghi chú cho BTC (không bắt buộc)</label><input type="text" id="upNote" maxlength="300" placeholder="VD: Ảnh chụp tại tiệm, nền xanh">'+
-        '<div class="hint">Mỗi bạn chỉ cần 1 ảnh – nộp lại sẽ thay ảnh cũ. Đã check-in chụp tại studio thì không cần nộp. Hạn chót: hết '+dd(e.hanNop)+'.</div>'+
-        '<div class="actions"><button class="btn" id="btnUp" onclick="sendUp()" disabled>📤 Gửi ảnh</button></div>';
-    }
-  } else {
-    var n=TAB==='fb2'?2:1;
-    if(!s.on){h='<div class="info">Góp ý lần '+n+' '+(s.start?'mở từ '+dd(s.start)+' đến hết '+dd(s.end)+' (24 giờ)':'chưa có lịch')+'. '+(s.txt==='Đã đóng'?'Đợt này đã đóng.':'Khi đến hạn, bạn quay lại đây để xem ảnh và gửi góp ý.')+'</div>'}
-    else{
-      h='<div class="hint" style="margin-top:0">Hạn: hết '+dd(s.end)+'. Không phản hồi = đồng ý với ảnh hiện tại.</div>'+
-        '<div class="actions"><button class="btn ghost sm" id="btnPv" onclick="loadPv()">👁 Xem ảnh của tôi</button></div><div id="pv" class="photo"></div>'+
-        '<div class="opts"><div class="opt" id="oOk" onclick="pick(true)">✅ Ảnh đã đúng</div><div class="opt" id="oFix" onclick="pick(false)">✏️ Cần chỉnh sửa</div></div>'+
-        '<div id="fixBox" style="display:none"><div class="checks">'+ISSUES.map(function(x){return '<label><input type="checkbox" class="iss" value="'+x+'"> '+x+'</label>'}).join('')+'</div>'+
-        '<label for="fbNote">Mô tả cụ thể</label><textarea id="fbNote" rows="3" placeholder="VD: Tên đúng là Nguyễn Văn Ánh; ngành Quản trị kinh doanh…"></textarea>'+
-        '<label for="fbFile">Ảnh bạn muốn thay (không bắt buộc)</label><input type="file" id="fbFile" class="file" accept="image/*"></div>'+
-        '<div class="actions"><button class="btn" id="btnFb" onclick="sendFb()" disabled>💬 Gửi góp ý</button></div>';
-    }
+  fErr(''); if(!PUB){$('flow').innerHTML='<div class="skel">Đang tải…</div>';return}
+  var e=PUB.ev, h='';
+  if(!TAB){var nx=nextOpen();
+    $('flow').innerHTML='<div class="info">⏳ Hiện chưa đến thời gian nộp ảnh hoặc góp ý.'+(nx?' Sắp tới: <b>'+nx+'</b>.':'')+' Mục sẽ tự mở đúng ngày – bạn chỉ cần quay lại trang này.</div>'+
+      '<div class="actions"><a class="btn ghost sm" href="#tra-cuu">🔎 Tra cứu ảnh của tôi</a></div>';return}
+  var s=gateOf(TAB), up=TAB==='up', n=TAB==='fb2'?2:1;
+  h+='<div class="when">'+(up?'📤 <b>Nộp ảnh online</b> – dành cho bạn không đến chụp tại studio. Hạn chót: <b>hết '+dd(e.hanNop)+'</b>.'
+    :'💬 <b>Góp ý ảnh lần '+n+(n===2?' (cuối cùng)':'')+'</b> – đến <b>hết '+dd(s.end)+'</b>. Không phản hồi = đồng ý với ảnh hiện tại.')+'</div>';
+  h+='<ol class="stepper"><li class="'+(VF?'done':'cur')+'"><i>'+(VF?'✓':'1')+'</i>Xác minh</li><li class="'+(VF?'cur':'')+'"><i>2</i>Thông tin</li><li class="'+(VF?'cur':'')+'"><i>3</i>'+(up?'Gửi ảnh':'Góp ý')+'</li></ol>';
+  if(!VF){
+    h+='<div class="stp"><div class="row"><div><label for="fMssv">Mã số sinh viên / học viên</label><input id="fMssv" type="tel" inputmode="numeric" placeholder="VD: 924000123" autocomplete="off" value="'+esc(FM)+'"></div>'+
+      '<div><label for="fAuth">Số điện thoại đã đăng ký với khoa</label><input id="fAuth" type="text" inputmode="tel" placeholder="VD: 0912345678" autocomplete="off" value="'+esc(FA)+'"></div></div>'+
+      '<div class="hint">Danh sách không có số điện thoại → nhập <b>họ tên đầy đủ</b> vào ô thứ hai.</div>'+
+      '<div class="actions"><button class="btn sec" id="btnVf" onclick="verify()">Tiếp tục →</button></div></div>';
+    $('flow').innerHTML=h;
+    $('fMssv').oninput=function(){FM=this.value};$('fAuth').oninput=function(){FA=this.value};
+    $('fMssv').onkeydown=function(x){if(x.key==='Enter')$('fAuth').focus()};$('fAuth').onkeydown=function(x){if(x.key==='Enter')verify()};
+    return;
   }
-  $('pane').innerHTML=h;
+  var v=VF.v;
+  h+='<div class="vf">✔ Đã xác minh: <b>'+esc(v.name)+'</b> · '+esc(v.mssv)+'<button class="lnk" onclick="unverify()">Đổi người khác</button></div>';
+  if(v.chot){$('flow').innerHTML=h+'<div class="okmsg">✅ Ảnh của bạn đã được chốt để trình chiếu tại lễ – không cần gửi thêm.</div>';return}
+  if(up&&!v.canUpload){
+    $('flow').innerHTML=h+'<div class="info">'+(v.studio||v.hasGoc?'📸 Bạn đã có ảnh chụp tại studio nên <b>không cần nộp online</b>. Muốn đổi ảnh? Gửi yêu cầu trong đợt góp ý lần 1 ('+dd(e.fb1[0])+').':'Bạn hiện không thể nộp ảnh online. Liên hệ '+esc(e.lienHe||'BTC')+'.')+'</div>'+
+      '<div class="actions"><a class="btn ghost sm" href="#tra-cuu" onclick="toLook()">🔎 Xem ảnh & tiến độ của tôi</a></div>';return}
+  var kopts=(PUB.khoa||[]).map(function(k){return [k.code,k.name]});
+  h+='<div class="stp"><div class="stH">Thông tin của bạn<small>Giống danh sách khoa gửi – được in lên ảnh trình chiếu. Sai ở đâu, sửa trực tiếp ô đó.</small></div><div class="fgrid">'+
+    fld('name','Họ và tên',v.name,0,1)+fld('mssv','MSSV',v.mssv,1)+fld('lop','Lớp',v.lop)+fld('nganh','Ngành',v.nganh,0,1)+
+    sel('hocvi','Học vị',HOCVI.map(function(x){return [x,x]}),v.hocvi||'')+sel('khoa','Khoa',kopts,v.code||'')+fld('sdt','SĐT (Zalo)',VF.p)+
+    '</div><div id="chgN"></div></div>';
+  if(up){
+    h+='<div class="stp"><div class="stH">Ảnh của bạn'+(v.hasGoc?'<small>Bạn đã nộp 1 ảnh – gửi ảnh mới sẽ thay ảnh cũ.</small>':'')+'</div>'+
+      '<div class="specs"><span>🧍 Bán thân, rõ mặt</span><span>⬜ Nền trắng / xanh dương</span><span>👔 Sơ mi trắng</span><span>📐 ≥ 1080×1350 px</span></div>'+
+      '<label class="drop" for="upFile" id="drop"><span>📷 Chọn ảnh hoặc chụp mới</span><small>JPG / PNG / HEIC · tối đa 15MB</small></label><input type="file" id="upFile" accept="image/*" hidden onchange="prevUp(this)"><div id="upPrev" class="photo"></div>'+
+      '<label for="upNote">Ghi chú cho BTC (không bắt buộc)</label><input type="text" id="upNote" maxlength="300" placeholder="VD: Ảnh chụp tại tiệm, nền xanh"></div>'+
+      '<div class="actions"><button class="btn" id="btnUp" onclick="sendUp()" disabled>📤 Gửi ảnh</button><span class="hint" id="upHint" style="margin:0">Chọn ảnh để bật nút gửi.</span></div>';
+  } else {
+    var prev=v['fb'+n];
+    h+='<div class="stp"><div class="stH">Ảnh của bạn</div><div id="pv" class="photo" style="margin-top:0"><div class="hint">Đang tải ảnh…</div></div>'+
+      (prev&&prev!=='Không phản hồi'?'<div class="info">Bạn đã gửi đợt này: <b>'+esc(prev)+'</b>. Có thể gửi bổ sung nếu cần.</div>':'')+'</div>'+
+      '<div class="stp"><div class="stH">Ảnh và thông tin đã đúng chưa?</div><div class="opts" style="margin-top:0"><div class="opt" id="oOk" onclick="pick(true)">✅ Đã đúng hết</div><div class="opt" id="oFix" onclick="pick(false)">✏️ Cần chỉnh sửa</div></div>'+
+      '<div id="fixBox" style="display:none"><div class="checks">'+ISSUES.map(function(x){return '<label><input type="checkbox" class="iss" value="'+x+'"> '+x+'</label>'}).join('')+'</div>'+
+      '<label for="fbNote">Mô tả cụ thể</label><textarea id="fbNote" rows="3" placeholder="VD: Muốn đổi sang ảnh số 2; da hơi tối…"></textarea>'+
+      '<label style="margin-top:12px">Ảnh bạn muốn thay (không bắt buộc)</label><label class="drop sm" for="fbFile" id="fbDrop"><span>📎 Đính kèm ảnh</span><small>không bắt buộc</small></label><input type="file" id="fbFile" accept="image/*" hidden onchange="pickFbFile(this)"></div></div>'+
+      '<div class="actions"><button class="btn" id="btnFb" onclick="sendFb()" disabled>💬 Gửi góp ý</button><span class="hint" id="fbHint" style="margin:0">Chọn “Đã đúng hết” hoặc “Cần chỉnh sửa”.</span></div>';
+  }
+  $('flow').innerHTML=h; FB={ok:null};
+  [].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){x.addEventListener(x.tagName==='SELECT'?'change':'input',onInfo)});
+  if(!up)loadPv();
 }
-function goNop(t){if(ME){$('fMssv').value=ME.mssv;$('fAuth').value=AUTH}setTab(t);$('nop-anh').scrollIntoView({behavior:'smooth',block:'start'})}
-function fErr(m){var x=$('fErr');x.textContent=m||'';x.style.display=m?'block':'none'}
-function creds(){var m=$('fMssv').value.replace(/\D/g,''),a=$('fAuth').value.trim();if(!m||!a){fErr('Vui lòng nhập MSSV và số điện thoại ở trên.');$(m?'fAuth':'fMssv').focus();return null}return {m:m,a:a}}
-function pick(ok){FB.ok=ok;$('oOk').className='opt'+(ok?' sel':'');$('oFix').className='opt'+(!ok?' sel':'');$('fixBox').style.display=ok?'none':'block';$('btnFb').disabled=false}
-function loadPv(){var c=creds();if(!c)return;fErr('');busy('btnPv',true,'Đang tải ảnh…');
-  call('preview',[c.m,c.a]).then(function(x){busy('btnPv',false);$('pv').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh của bạn" style="max-height:480px"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, ngành, học vị.':'Ảnh bạn đã chọn (chưa gắn khung).')+'</div>':'<div class="info">BTC chưa có ảnh của bạn. Liên hệ BTC nếu bạn đã chụp hoặc đã nộp ảnh.</div>'})
-  .catch(function(e){busy('btnPv',false);fErr(e.message)})}
-function okBox(m){$('fOk').innerHTML='<div class="okmsg">'+m+'</div>'}
-function afterSend(c,v,msg){
-  okBox('✅ '+esc(msg)+' <span style="font-weight:500">('+esc(v.name)+' · '+esc(v.mssv)+')</span>');
-  if(ME&&ME.mssv===v.mssv){renderMe(v)}else if(!ME){$('mssv').value=c.m;$('auth').value=c.a}
-}
+function changed(){return [].filter.call(document.querySelectorAll('#flow [data-k]'),function(x){
+  var a=String(x.value||'').replace(/\s+/g,' ').trim(), o=String(x.getAttribute('data-o')||'');
+  if(x.getAttribute('data-k')==='sdt')return phoneLike(a).slice(-9)!==phoneLike(o).slice(-9)&&!!a;
+  return !!a&&a!==o})}
+function onInfo(){var ch=changed(), keys=ch.map(function(x){return x.getAttribute('data-k')});
+  [].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){x.classList.toggle('chg',ch.indexOf(x)>=0)});
+  $('chgN').innerHTML=ch.length?'<div class="chgN">✏️ Bạn đã sửa: <b>'+keys.map(function(k){return INFO_L[k]}).join(', ')+'</b>. BTC sẽ đối chiếu với khoa trước khi in lên ảnh.</div>':'';
+  if(TAB!=='up'&&$('oOk')){
+    var real=keys.filter(function(k){return k!=='sdt'&&k!=='lop'});
+    $('oOk').classList.toggle('off',real.length>0);
+    if(real.length){pick(false);real.forEach(function(k){var c=document.querySelector('.iss[value="'+ISSUE_OF[k]+'"]');if(c)c.checked=true})}
+  }}
+function infoVals(){var o={};[].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){var k=x.getAttribute('data-k');if(k!=='mssv')o[k]=String(x.value||'').trim()});return o}
+function verify(){var m=String(FM).replace(/\D/g,''),a=String(FA).trim();
+  if(!m){fErr('Vui lòng nhập MSSV.');$('fMssv').focus();return}if(!a){fErr('Vui lòng nhập số điện thoại đã đăng ký với khoa.');$('fAuth').focus();return}
+  fErr('');busy('btnVf',true,'Đang kiểm tra…');
+  call('lookup',[m,a]).then(function(v){VF={m:m,a:a,v:v,p:phoneLike(a)};renderPane();scrollFlow()}).catch(function(x){busy('btnVf',false);fErr(x.message)})}
+function unverify(){VF=null;FA='';FB={ok:null};renderPane()}
+function scrollFlow(){var r=$('nop-anh').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('nop-anh').scrollIntoView({behavior:'smooth',block:'start'})}
+function goNop(t){if(ME){VF={m:ME.mssv,a:AUTH,v:ME,p:phoneLike(AUTH)};FM=ME.mssv;FA=AUTH}
+  if(gateOf(t).on){TAB_USER=true;TAB=t;paintTabs()}renderPane();$('nop-anh').scrollIntoView({behavior:'smooth',block:'start'})}
+function toLook(){if(!ME&&VF){$('mssv').value=VF.m;$('auth').value=VF.a;lookupWith(VF.m,VF.a)}}
+function fErr(m){var x=$('fErr');x.textContent=m||'';x.style.display=m?'block':'none';if(m)x.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function pick(ok){if(ok&&$('oOk').classList.contains('off'))return;FB.ok=ok;$('oOk').className='opt'+(ok?' sel':'')+($('oOk').classList.contains('off')?' off':'');$('oFix').className='opt'+(!ok?' sel':'');
+  $('fixBox').style.display=ok?'none':'block';$('btnFb').disabled=false;$('fbHint').textContent=ok?'Bấm gửi để xác nhận với BTC.':'Chọn vấn đề, mô tả rồi bấm gửi.'}
+function loadPv(){var m=VF&&VF.m;
+  call('preview',[VF.m,VF.a]).then(function(x){if(!VF||VF.m!==m||!$('pv'))return;
+    $('pv').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh của bạn" style="max-height:460px"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, ngành, học vị trên ảnh.':'Ảnh bạn đã chọn (BTC đang gắn khung).')+'</div>'
+      :'<div class="info" style="margin-top:0">BTC chưa có ảnh gắn khung của bạn. Bạn vẫn có thể góp ý về thông tin hoặc gửi ảnh muốn dùng.</div>'})
+  .catch(function(){if($('pv'))$('pv').innerHTML='<div class="hint">Chưa tải được ảnh xem trước – bạn vẫn gửi góp ý bình thường.</div>'})}
+function okDone(v,msg,diff){VF.v=v;
+  $('flow').innerHTML='<div class="doneCard"><div class="big">✅</div><b>'+esc(msg)+'</b><div class="hint">'+esc(v.name)+' · MSSV '+esc(v.mssv)+(diff?'<br>Đề nghị sửa thông tin đã chuyển đến BTC để đối chiếu.':'')+'</div>'+
+    '<div class="actions"><button class="btn ghost sm" onclick="renderPane()">'+(TAB==='up'?'Gửi ảnh khác':'Gửi bổ sung')+'</button><a class="btn sec sm" href="#tra-cuu" onclick="toLook()">🔎 Xem ảnh & tiến độ</a></div></div>';
+  scrollFlow(); if(ME&&ME.mssv===v.mssv)renderMe(v)}
 /* Ảnh lớn (> 3MB hoặc cạnh > 3000px) tự thu về cạnh dài 2400px, JPEG chất lượng cao → gửi nhanh, máy chủ nhẹ */
 function prepImage(f,cb,onErr){
   if(!f){cb(null);return}
@@ -561,22 +674,29 @@ function prepImage(f,cb,onErr){
     im.onerror=function(){if(f.size<=15*1024*1024){cb({data:raw,mime:f.type||'image/heic'})}else{onErr('Ảnh quá lớn hoặc không đọc được. Hãy chọn ảnh JPG/PNG dưới 15MB.');cb(false)}};
     im.src=raw};
   r.readAsDataURL(f)}
-function prevUp(inp){var f=inp.files[0];if(!f)return;var u=URL.createObjectURL(f);$('upPrev').innerHTML='<img src="'+u+'" style="max-height:300px">';$('btnUp').disabled=false;
-  var im=new Image();im.onload=function(){if(im.width<1080||im.height<1350)$('upPrev').innerHTML+='<div class="hint" style="color:var(--bad)">Ảnh '+im.width+'×'+im.height+' px – nhỏ hơn khuyến nghị 1080×1350, ảnh có thể bị mờ khi trình chiếu.</div>'};im.src=u}
-function sendUp(){var c=creds();if(!c)return;var f=$('upFile').files[0];if(!f){fErr('Bạn chưa chọn ảnh.');return}
-  fErr('');$('fOk').innerHTML='';busy('btnUp',true,'Đang tải ảnh lên…');
+function prevUp(inp){var f=inp.files[0];if(!f)return;var u=URL.createObjectURL(f);
+  $('drop').className='drop has';$('drop').innerHTML='<span>✔ '+esc(f.name.length>34?f.name.slice(0,30)+'…':f.name)+'</span><small>Bấm để chọn ảnh khác</small>';
+  $('upPrev').innerHTML='<img src="'+u+'" style="max-height:300px">';$('btnUp').disabled=false;$('upHint').textContent='Kiểm tra ảnh rồi bấm gửi.';
+  var im=new Image();im.onload=function(){if(im.width<1080||im.height<1350)$('upPrev').innerHTML+='<div class="hint" style="color:var(--bad)">⚠️ Ảnh '+im.width+'×'+im.height+' px – nhỏ hơn khuyến nghị 1080×1350, có thể bị mờ khi trình chiếu.</div>'};im.src=u}
+function pickFbFile(inp){var f=inp.files[0];if(!f)return;$('fbDrop').className='drop sm has';$('fbDrop').innerHTML='<span>✔ '+esc(f.name.length>34?f.name.slice(0,30)+'…':f.name)+'</span><small>Bấm để chọn ảnh khác</small>'}
+function sendUp(){if(!VF)return;var f=$('upFile').files[0];if(!f){fErr('Bạn chưa chọn ảnh.');return}
+  var info=infoVals(); if(!info.name){fErr('Vui lòng nhập họ và tên.');return}
+  fErr('');busy('btnUp',true,'Đang tải ảnh lên…');$('upHint').textContent='Có thể mất 10–30 giây, vui lòng không đóng trang.';
+  var diff=changed().length>0;
   prepImage(f,function(x){if(!x){busy('btnUp',false);return}
-    call('submitPhoto',[{mssv:c.m,a:c.a,data:x.data,mime:x.mime,note:($('upNote').value||'').trim()}]).then(function(v){
-      renderPane();afterSend(c,v,'Đã nhận ảnh của bạn. Cảm ơn bạn!')}).catch(function(e){busy('btnUp',false);fErr(e.message)})},fErr)}
-function sendFb(){if(FB.ok===null)return;var c=creds();if(!c)return;
+    call('submitPhoto',[{mssv:VF.m,a:VF.a,data:x.data,mime:x.mime,note:($('upNote').value||'').trim(),info:info}]).then(function(v){
+      okDone(v,'Đã nhận ảnh của bạn. Cảm ơn bạn!',diff)}).catch(function(e){busy('btnUp',false);$('upHint').textContent='';fErr(e.message)})},fErr)}
+function sendFb(){if(!VF||FB.ok===null)return;
   var iss=[].slice.call(document.querySelectorAll('.iss:checked')).map(function(x){return x.value});var note=FB.ok?'':($('fbNote').value||'').trim();
-  if(!FB.ok&&!iss.length&&!note){fErr('Vui lòng chọn hoặc mô tả nội dung cần sửa.');return}
-  fErr('');$('fOk').innerHTML='';busy('btnFb',true,'Đang gửi…');
+  var diff=changed().length>0;
+  if(!FB.ok&&!iss.length&&!note&&!diff){fErr('Vui lòng chọn hoặc mô tả nội dung cần sửa.');return}
+  fErr('');busy('btnFb',true,'Đang gửi…');
   var f=FB.ok?null:($('fbFile').files[0]||null), round=TAB==='fb2'?2:1;
   prepImage(f,function(x){if(x===false){busy('btnFb',false);return}
-    var p={mssv:c.m,a:c.a,round:round,ok:FB.ok,issues:iss,note:note};if(x){p.data=x.data;p.mime=x.mime}
-    call('submitFeedback',[p]).then(function(v){FB={ok:null};renderPane();afterSend(c,v,'Đã ghi nhận góp ý lần '+round+'. Cảm ơn bạn!')})
+    var p={mssv:VF.m,a:VF.a,round:round,ok:FB.ok,issues:iss,note:note,info:infoVals()};if(x){p.data=x.data;p.mime=x.mime}
+    call('submitFeedback',[p]).then(function(v){FB={ok:null};okDone(v,FB_OKMSG(round,p.ok),diff)})
     .catch(function(e){busy('btnFb',false);fErr(e.message)})},fErr)}
+function FB_OKMSG(r,ok){return ok?'Đã ghi nhận: ảnh lần '+r+' đã đúng. Cảm ơn bạn!':'Đã gửi góp ý lần '+r+'. BTC sẽ chỉnh và cập nhật ở đợt sau.'}
 
 $('auth').addEventListener('keydown',function(e){if(e.key==='Enter')doLookup()});
 $('mssv').addEventListener('keydown',function(e){if(e.key==='Enter')$('auth').focus()});
@@ -586,9 +706,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   e.preventDefault();if(t.tagName==='DETAILS')t.open=true;
   if(a.dataset.tab)setTab(a.dataset.tab);
   t.scrollIntoView({behavior:'smooth',block:'start'});
-  var f=id==='tra-cuu'?'mssv':(id==='nop-anh'&&!$('fMssv').value?'fMssv':'');if(f)setTimeout(function(){$(f).focus({preventScroll:true})},400);
+  var f=id==='tra-cuu'?'mssv':(id==='nop-anh'&&$('fMssv')&&!$('fMssv').value?'fMssv':'');if(f)setTimeout(function(){$(f).focus({preventScroll:true})},400);
   try{history.replaceState(null,'','#'+id)}catch(x){}});
+/* Khởi động: hiện bản lưu trên máy trước; bản mới (< 1 phút) thì khỏi gọi máy chủ */
+(function(){var c=null;try{c=JSON.parse(localStorage.getItem('pub_cache')||'null')}catch(e){}
+  var data=c&&(c.d||(c.ev?c:null)); var bad=false;if(data)try{renderPublic(data)}catch(e){bad=true}
+  if(bad||!c||!c.t||Date.now()-c.t>60000||!c.d)loadPub();})();
 if(!PUB)renderTabs();
+/* Tự làm mới mốc thời gian (cổng mở/đóng) khi trang đang mở lâu; ẩn thanh nút khi đang gõ trên điện thoại */
+setInterval(function(){if(document.visibilityState==='visible')loadPub()},10*60*1000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&PUB_AT&&Date.now()-PUB_AT>5*60*1000)loadPub()});
+document.addEventListener('focusin',function(e){var x=e.target;if(/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&x.type!=='checkbox'&&x.type!=='file')document.body.classList.add('typing')});
+document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
 </script>
 </body>
 </html>
