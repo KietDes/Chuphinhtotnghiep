@@ -414,7 +414,8 @@ function renderPublic(p){
   if(e.hanNop)ch+='<span class="chip">💻 Hạn nộp online <b>'+d(e.hanNop)+'</b></span>';
   $('chips').innerHTML=ch;
   var cur=(p.timeline||[]).filter(function(x){return dt(x.start)<=t&&t<=dt(x.end)});
-  var st=g.fb2?'💬 Đang mở <b>góp ý ảnh lần 2 (cuối cùng)</b> – đến hết '+dd(e.fb2[1])+'.'
+  var st=g.locked?'🔒 Hệ thống đã <b>khóa toàn bộ</b> từ '+dd(e.khoaHet)+' để chuẩn bị lễ – BTC không nhận thêm ảnh, góp ý hay chỉnh sửa. Hẹn gặp bạn tại lễ trao bằng!'
+    :g.fb2?'💬 Đang mở <b>góp ý ảnh lần 2 (cuối cùng)</b> – đến hết '+dd(e.fb2[1])+'.'
     :g.fb1?'💬 Đang mở <b>góp ý ảnh lần 1</b> – đến hết '+dd(e.fb1[1])+'.'
     :cur.length?'🔵 Đang diễn ra: <b>'+cur.map(function(x){return esc(x.name)}).join(' · ')+'</b>'
     :(p.timeline&&p.timeline.length&&t<dt(p.timeline[0].start)?'Sắp bắt đầu – theo dõi lịch chụp bên dưới.':'Cảm ơn bạn đã đồng hành cùng Ban Tổ chức!');
