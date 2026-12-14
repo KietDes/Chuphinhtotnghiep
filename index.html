@@ -480,7 +480,7 @@ function renderSessions(){
 function pickKhoa(v){PICK=v;renderSessions();
   if(!v){$('khoaRes').textContent='';return}
   var k=(PUB.khoa||[]).filter(function(x){return x.code===v})[0];
-  $('khoaRes').textContent=k&&k.lich?'→ Lịch của bạn: '+k.lich:'→ Khoa đang được xếp lịch';
+  $('khoaRes').textContent=k&&/n[oộ]p online/i.test(k.lich||'')?'→ Khoa bạn không chụp studio: nộp ảnh online ở mục Nộp ảnh, hạn hết '+dd(PUB.ev.hanNop):k&&k.lich?'→ Lịch của bạn: '+k.lich:'→ Khoa đang được xếp lịch';
 }
 
 /* ---------- tra cứu ---------- */
@@ -499,7 +499,7 @@ function lookupWith(m,a){
 function renderMe(v,msg){
   ME=v; $('loginBox').style.display='none';
   var e=PUB?PUB.ev:{fb1:['',''],fb2:['',''],hanNop:'',ngayLe:''};
-  var h='<div class="who"><div><div class="n">'+esc(v.name)+'</div><div class="m">'+esc(v.mssv)+(v.lop?' · '+esc(v.lop):'')+' · '+esc(v.khoa)+'</div><div class="m">'+esc(v.hocvi||'')+(v.nganh?' · '+esc(v.nganh):'')+'</div>'+(v.lich?'<div class="m">📸 Lịch chụp của khoa: <b>'+esc(v.lich)+'</b></div>':'')+'</div><div><span class="badge">'+esc(v.status)+'</span></div></div>';
+  var h='<div class="who"><div><div class="n">'+esc(v.name)+'</div><div class="m">'+esc(v.mssv)+(v.lop?' · '+esc(v.lop):'')+' · '+esc(v.khoa)+'</div><div class="m">'+esc(v.hocvi||'')+(v.nganh?' · '+esc(v.nganh):'')+'</div>'+(v.onlineOnly?'<div class="m">📤 Khoa của bạn <b>không chụp tại studio</b> – nộp ảnh online trước hết <b>'+dd(PUB.ev.hanNop)+'</b>.</div>':v.lich?'<div class="m">📸 Lịch chụp của khoa: <b>'+esc(v.lich)+'</b></div>':'')+'</div><div><span class="badge">'+esc(v.status)+'</span></div></div>';
   h+='<div class="steps">'+STEPS.map(function(s,i){return '<div class="'+(i+1<v.step?'on':(i+1===v.step?'cur':''))+'"></div>'}).join('')+'</div><div class="slabels">'+STEPS.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>';
   if(msg)h+='<div class="okmsg">'+esc(msg)+'</div>';
   if(v.imgKind)h+='<div class="photo" id="mePhoto"><div class="hint">Đang tải ảnh…</div></div>';
@@ -522,7 +522,7 @@ function renderMe(v,msg){
   } else if(v.studio&&!v.hasGoc){
     h+='<div class="okmsg">📸 Bạn đã check-in chụp tại studio. BTC đang xử lý ảnh bạn chọn – ảnh sẽ hiện trong mục “Ảnh của bạn”.</div>';
   } else if(!v.hasGoc&&!v.imgKind){
-    h+='<div class="info">'+(PUB&&PUB.gates&&!PUB.gates.online?'Cổng nộp ảnh online đã đóng. ':'')+'Bạn chưa có ảnh. Vui lòng đến chụp theo lịch của khoa hoặc liên hệ BTC.</div>';
+    h+='<div class="info">'+(PUB&&PUB.gates&&!PUB.gates.online?'Cổng nộp ảnh online đã đóng. ':'')+(v.onlineOnly?'Bạn chưa có ảnh. Khoa của bạn chỉ nộp ảnh online – vui lòng liên hệ BTC.':'Bạn chưa có ảnh. Vui lòng đến chụp theo lịch của khoa hoặc liên hệ BTC.')+'</div>';
   } else if(v.hasGoc&&!v.hasFrame){
     h+='<div class="okmsg">📸 BTC đã nhận ảnh của bạn. Ảnh gắn khung sẽ có để kiểm tra từ '+dd(e.fb1[0])+'.</div>';
   }
