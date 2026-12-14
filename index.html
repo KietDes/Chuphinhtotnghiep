@@ -241,6 +241,8 @@ details.more[open]>summary{margin-bottom:14px}
 select.inp{width:100%;padding:12px 14px;border:1.5px solid #DCD3BC;border-radius:12px;font:inherit;background:#FFFDF8;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8A7D5C 50%),linear-gradient(135deg,#8A7D5C 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 input.ro{background:#F3F1EC;color:var(--mute)}
 input.chg,select.chg{border-color:#D97706;background:#FFFBEB}
+.sug{background:#EEF3FC;border:1px solid #D6E0F5;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.sug b{color:var(--plum)}
 .chgN{background:#FEF3C7;color:#92400E;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:10px}
 .specs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .specs span{background:#E8EDF8;color:var(--navy);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
@@ -604,7 +606,9 @@ function renderPane(){
     $('flow').innerHTML=h+'<div class="info">'+(v.studio||v.hasGoc?'📸 Bạn đã có ảnh chụp tại studio nên <b>không cần nộp online</b>. Muốn đổi ảnh? Gửi yêu cầu trong đợt góp ý lần 1 ('+dd(e.fb1[0])+').':'Bạn hiện không thể nộp ảnh online. Liên hệ '+esc(e.lienHe||'BTC')+'.')+'</div>'+
       '<div class="actions"><a class="btn ghost sm" href="#tra-cuu" onclick="toLook()">🔎 Xem ảnh & tiến độ của tôi</a></div>';return}
   var kopts=(PUB.khoa||[]).map(function(k){return [k.code,k.name]});
-  h+='<div class="stp"><div class="stH">Thông tin của bạn<small>Giống danh sách khoa gửi – được in lên ảnh trình chiếu. Sai ở đâu, sửa trực tiếp ô đó.</small></div><div class="fgrid">'+
+  var sug=[v.khoa,v.hocvi,v.lop?'Lớp '+v.lop:'',v.nganh?'Ngành '+v.nganh:''].filter(function(x){return x});
+  h+='<div class="stp"><div class="stH">Thông tin của bạn<small>Hệ thống đã điền sẵn theo danh sách trường – được in lên ảnh trình chiếu. Chỉ sửa ô nào thật sự sai.</small></div>'+
+    '<div class="sug"><span>📋 Theo DS trường, bạn thuộc: <b>'+sug.map(esc).join(' · ')+'</b></span><button class="lnk" type="button" onclick="resetInfo()">↺ Điền lại theo DS</button></div><div class="fgrid">'+
     fld('name','Họ và tên',v.name,0,1)+fld('mssv','MSSV',v.mssv,1)+fld('lop','Lớp',v.lop)+fld('nganh','Ngành',v.nganh,0,1)+
     sel('hocvi','Học vị',HOCVI.map(function(x){return [x,x]}),v.hocvi||'')+sel('khoa','Khoa',kopts,v.code||'')+fld('sdt','SĐT (Zalo)',VF.p)+
     '</div><div id="chgN"></div></div>';
@@ -634,12 +638,17 @@ function changed(){return [].filter.call(document.querySelectorAll('#flow [data-
   return !!a&&a!==o})}
 function onInfo(){var ch=changed(), keys=ch.map(function(x){return x.getAttribute('data-k')});
   [].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){x.classList.toggle('chg',ch.indexOf(x)>=0)});
-  $('chgN').innerHTML=ch.length?'<div class="chgN">✏️ Bạn đã sửa: <b>'+keys.map(function(k){return INFO_L[k]}).join(', ')+'</b>. BTC sẽ đối chiếu với khoa trước khi in lên ảnh.</div>':'';
+  var kw='';
+  if(keys.indexOf('khoa')>=0&&VF&&VF.v){var o=VF.v.khoa||VF.v.code;
+    var hv=($('i_hocvi')||{}).value||VF.v.hocvi||'';
+    kw='<br>⚠️ Bạn đang có tên trong danh sách <b>'+esc(o)+'</b>.'+(/Thạc sĩ|Tiến sĩ/.test(hv)?' Học viên cao học / nghiên cứu sinh thuộc <b>Khoa Sau Đại học</b> – chuyên ngành (VD: Công nghệ thông tin) ghi ở ô <b>Ngành</b>, không cần đổi khoa.':'')+' Chỉ đổi khoa khi khoa gửi nhầm danh sách; ảnh vẫn xếp theo danh sách gốc cho đến khi BTC xác nhận.'}
+  $('chgN').innerHTML=ch.length?'<div class="chgN">✏️ Bạn đã sửa: <b>'+keys.map(function(k){return INFO_L[k]}).join(', ')+'</b>. BTC sẽ đối chiếu với khoa trước khi in lên ảnh.'+kw+'</div>':'';
   if(TAB!=='up'&&$('oOk')){
     var real=keys.filter(function(k){return k!=='sdt'&&k!=='lop'});
     $('oOk').classList.toggle('off',real.length>0);
     if(real.length){pick(false);real.forEach(function(k){var c=document.querySelector('.iss[value="'+ISSUE_OF[k]+'"]');if(c)c.checked=true})}
   }}
+function resetInfo(){[].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){x.value=x.getAttribute('data-o')||''});onInfo()}
 function infoVals(){var o={};[].forEach.call(document.querySelectorAll('#flow [data-k]'),function(x){var k=x.getAttribute('data-k');if(k!=='mssv')o[k]=String(x.value||'').trim()});return o}
 function verify(){var m=String(FM).replace(/\D/g,''),a=String(FA).trim();
   if(!m){fErr('Vui lòng nhập MSSV.');$('fMssv').focus();return}if(!a){fErr('Vui lòng nhập số điện thoại đã đăng ký với khoa.');$('fAuth').focus();return}
