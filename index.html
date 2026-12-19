@@ -140,6 +140,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 .gal button{margin:0 8px 8px;padding:6px 8px;font-size:12px}
 .box{background:#FFFAEE;border:1px dashed var(--gold);border-radius:14px;padding:18px;margin-top:18px}
 .box > b{color:var(--navy);font-size:16px}
+.dlinks{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:12px 14px;margin-top:12px}
+.dlinks > b{color:var(--navy);font-size:14px}
+.lrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.lrow a.btn{text-decoration:none;white-space:nowrap}
+.lrow input{flex:1;min-width:160px;font-size:12px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--mute);background:#FBF9F4}
 .opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
 .opt{border:1.5px solid #DCD3BC;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700;background:#fff;font-size:14px;user-select:none}
 .opt.sel{border-color:var(--navy);background:#E8EDF8;color:var(--navy)}
@@ -514,7 +519,7 @@ function renderMe(v,msg){
   }
   // thư mục ảnh của SV
   if(v.hasFolder||v.hasGoc||v.hasFrame){
-    h+='<div class="box"><b>📁 Ảnh của bạn</b><div class="hint">Toàn bộ ảnh BTC đang lưu cho bạn. Bấm “Tải” để lưu về máy.</div><div id="gal" class="gal"><div class="hint">Đang tải danh sách ảnh…</div></div></div>';
+    h+='<div class="box"><b>📁 Ảnh của bạn</b><div class="hint">Toàn bộ ảnh BTC đang lưu cho bạn. Bấm “Tải” để lưu về máy.</div>'+linksBox(v.links)+'<div id="gal" class="gal"><div class="hint">Đang tải danh sách ảnh…</div></div></div>';
   }
   if(v.chot)h+='<div class="okmsg">✅ Ảnh của bạn đã được chốt để trình chiếu tại lễ. Hẹn gặp bạn '+dd(e.ngayLe)+'!</div>';
   if(v.canUpload){
@@ -536,6 +541,13 @@ function loadMePhoto(){var m=ME&&ME.mssv;
     $('mePhoto').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh tốt nghiệp"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, ngành, học vị.':'Ảnh bạn đã chọn – BTC sẽ chỉnh nhẹ và gắn khung.')+'</div>':''})
   .catch(function(){if($('mePhoto'))$('mePhoto').innerHTML='<div class="hint">Chưa tải được ảnh xem trước – xem trong mục “Ảnh của bạn” bên dưới.</div>'})}
 var GAL_TAG={frame:'Ảnh gắn khung',goc:'Ảnh đã chọn',studio:'Ảnh chụp studio'};
+/* Link Google Drive dán sẵn – mở thẳng ảnh khi web tải chậm (v2.7) */
+var LNK_TAG={folder:'📂 Thư mục ảnh của bạn (toàn bộ ảnh)',frame:'🖼️ Ảnh đã gắn khung',goc:'📷 Ảnh đã chọn / đã nộp'};
+function linksBox(ls){if(!ls||!ls.length)return '';
+  return '<div class="dlinks"><b>🔗 Link lấy ảnh nhanh</b><div class="hint" style="margin-top:4px">Danh sách ảnh bên dưới tải chậm hoặc không hiện? Bấm link để mở ảnh trực tiếp trên Google Drive, xem và tải về nhanh hơn.</div>'+
+    ls.map(function(l,i){return '<div class="lrow"><a class="btn sec sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+(LNK_TAG[l.kind]||'Mở ảnh')+' ↗</a><input readonly value="'+esc(l.url)+'" onclick="this.select()" aria-label="Link ảnh"><button class="btn ghost sm" id="cp'+i+'" onclick="cpLink(this,\''+esc(l.url)+'\')">Sao chép</button></div>'}).join('')+'</div>'}
+function cpLink(b,u){function ok(){b.textContent='✓ Đã chép';setTimeout(function(){b.textContent='Sao chép'},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('Chép link:',u)});else prompt('Chép link:',u)}
 function loadGal(){var m=ME&&ME.mssv;
   call('listPhotos',[m,AUTH]).then(function(x){if(!ME||ME.mssv!==m||!$('gal'))return;
     if(!x.items.length){$('gal').innerHTML='<div class="hint" style="grid-column:1/-1">'+(x.folder?'Thư mục ảnh của bạn đã được tạo nhưng chưa có ảnh. Ảnh sẽ hiện ở đây ngay khi BTC lưu vào.':'Chưa có ảnh.')+'</div>';return}
