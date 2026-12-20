@@ -130,6 +130,18 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 .photo{margin-top:18px;text-align:center}
 .photo img{max-width:100%;max-height:600px;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.fnote{display:grid;gap:10px;margin:14px 0}
+.fnote .fn{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;border:1px solid var(--line);background:#fff}
+.fnote .fn.ok{background:#EEF8F2;border-color:#BFE3CD}
+.fnote .fn.warn{background:#FFF6E5;border-color:#F2D49A}
+.fnote .fn.tl{background:#F2F5FB;border-color:#CCD6EA}
+.fnote .actions{margin-top:8px}
+.fnote .ftl{font-size:13px;color:#4A5672;line-height:1.6}
+.fnote .fn{padding:10px 12px;font-size:13.5px}
+.fnote .qfb{border:2px solid var(--brand,#1D4ED8);background:#F7FAFF}
+.fnote .qfb textarea{width:100%;margin:8px 0;box-sizing:border-box}
+.fnote .qfb .drop{margin:0 0 4px}
+.fnote .now{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
 .gal .it{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .gal .th{aspect-ratio:4/5;background:#F3EFE6;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
@@ -508,14 +520,13 @@ function renderMe(v,msg){
   h+='<div class="steps">'+STEPS.map(function(s,i){return '<div class="'+(i+1<v.step?'on':(i+1===v.step?'cur':''))+'"></div>'}).join('')+'</div><div class="slabels">'+STEPS.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>';
   if(msg)h+='<div class="okmsg">'+esc(msg)+'</div>';
   if(v.imgKind)h+='<div class="photo" id="mePhoto"><div class="hint">Đang tải ảnh…</div></div>';
+  if(v.hasFrame&&!v.chot)h+=frameNote(v,e);
   if(v.hasFrame||v.canGetGoc){h+='<div class="dl">'+(v.hasFrame?'<button class="btn sec sm" id="dlF" onclick="dl(\'frame\',\'dlF\')">⬇️ Tải ảnh đã gắn khung</button>':'')+(v.canGetGoc?'<button class="btn ghost sm" id="dlG" onclick="dl(\'goc\',\'dlG\')">⬇️ Tải ảnh gốc</button>':'')+'</div>'}
   // góp ý → chuyển sang mục Nộp ảnh & góp ý
-  if(v.round&&!v.chot){
+  if(v.round&&!v.chot&&!v.hasFrame){ // có ảnh khung → ô góp ý nằm ngay dưới ảnh (frameNote)
     var done=v.myRound==='OK'||v.myRound==='Cần sửa';
     h+='<div class="box"><b>💬 Đang mở góp ý lần '+v.round+'</b><div class="hint">'+(v.hasFrame?(done?'Bạn đã gửi: <b>'+esc(v.myRound)+'</b>. Có thể gửi bổ sung.':'Kiểm tra kỹ ảnh phía trên rồi gửi góp ý trước hết '+dd(v.round===2?e.fb2[1]:e.fb1[1])+'. Không phản hồi = đồng ý với ảnh hiện tại.'):'Ảnh gắn khung của bạn chưa sẵn sàng – BTC sẽ cập nhật sớm, bạn quay lại sau nhé.')+'</div>'+
       (v.hasFrame?'<div class="actions"><button class="btn sm" onclick="goNop(\'fb'+v.round+'\')">💬 Gửi góp ý</button></div>':'')+'</div>';
-  } else if(v.hasFrame&&!v.chot){
-    h+='<div class="info">Cổng góp ý chưa mở. Lần 1: '+dd(e.fb1[0])+' · Lần 2: '+dd(e.fb2[0])+'.</div>';
   }
   // thư mục ảnh của SV
   if(v.hasFolder||v.hasGoc||v.hasFrame){
@@ -538,8 +549,38 @@ function renderMe(v,msg){
 }
 function loadMePhoto(){var m=ME&&ME.mssv;
   call('preview',[m,AUTH]).then(function(x){if(!ME||ME.mssv!==m||!$('mePhoto'))return;
-    $('mePhoto').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh tốt nghiệp"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, ngành, học vị.':'Ảnh bạn đã chọn – BTC sẽ chỉnh nhẹ và gắn khung.')+'</div>':''})
+    $('mePhoto').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh tốt nghiệp"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, khoa, học vị.':'Ảnh bạn đã chọn – BTC sẽ chỉnh nhẹ và gắn khung.')+'</div>':''})
   .catch(function(){if($('mePhoto'))$('mePhoto').innerHTML='<div class="hint">Chưa tải được ảnh xem trước – xem trong mục “Ảnh của bạn” bên dưới.</div>'})}
+/* 21/12 anh Kiệt: 2 thông báo rõ ngay dưới ảnh gắn khung + thời gian góp ý & bước tiếp theo (tránh SV hỏi lung tung) */
+/* 21/12 (bản 2, anh Kiệt): ghi chú NGẮN + 1 ô ngay dưới ảnh để SV ghi góp ý và gửi ảnh khác (không phải sang mục khác) */
+function frameNote(v,e){
+  var r=v.round||0;
+  var tl='<div class="ftl">🗓 <b>Góp ý lần 1:</b> '+dd(e.fb1[0])+' – hết '+dd(e.fb1[1])+(r===1?' <span class="now">đang mở</span>':'')+
+    ' · <b>Lần 2:</b> '+dd(e.fb2[0])+' – hết '+dd(e.fb2[1])+(r===2?' <span class="now">đang mở</span>':'')+
+    ' · <b>Chốt & trình chiếu:</b> lễ '+dd(e.ngayLe)+'</div>';
+  var box;
+  if(r){var done=v.myRound==='OK'||v.myRound==='Cần sửa';
+    box='<div class="fn qfb" id="qfb"><b>💬 Góp ý ảnh lần '+r+'</b>'+(done?' <span class="hint" style="display:inline">· Bạn đã gửi: <b>'+esc(v.myRound)+'</b> – có thể gửi bổ sung</span>':'')+
+      '<textarea id="qNote" rows="3" maxlength="1500" placeholder="Ghi chú cho BTC: sai tên/khoa/học vị? Muốn sáng hơn, đổi ảnh khác…"></textarea>'+
+      '<label class="drop sm" for="qFile" id="qDrop"><span>📎 Gửi kèm ảnh khác (bạn tự chọn/tự chỉnh)</span><small>không bắt buộc · JPG/PNG</small></label><input type="file" id="qFile" accept="image/*" hidden onchange="qPick(this)">'+
+      '<div class="actions"><button class="btn sm" id="qSend" onclick="qSend(false)">📤 Gửi góp ý</button><button class="btn ghost sm" id="qOk" onclick="qSend(true)">✅ Ảnh đã đúng</button></div>'+
+      '<div class="hint">Hạn gửi: hết <b>'+dd(r===2?e.fb2[1]:e.fb1[1])+'</b>. Không gửi gì = đồng ý với ảnh hiện tại.</div></div>';
+  } else {
+    box='<div class="fn qfb"><b>💬 Góp ý / gửi ảnh khác</b><div class="hint">Ô ghi góp ý và gửi ảnh sẽ <b>mở ngay tại đây</b> từ <b>'+dd(today()<dt(e.fb1[0])||!e.fb2[0]?e.fb1[0]:e.fb2[0])+'</b>.</div></div>';
+  }
+  return '<div class="fnote">'+
+    '<div class="fn ok">✨ Ảnh do BTC <b>chỉnh và gắn khung tự động</b>. Chưa hài lòng → ghi góp ý hoặc gửi ảnh bạn tự chỉnh ở ô bên dưới.</div>'+
+    '<div class="fn warn">⚠️ Ảnh là <b>hình minh họa (vector)</b> = bạn chưa nộp ảnh hoặc ảnh <b>chưa đúng yêu cầu BTC</b> (sơ mi trắng/lễ phục LHU, nền trơn, nhìn thẳng, không tạo dáng tay, không cầm hoa, không chụp ngoài trời). Gửi lại ảnh ở ô bên dưới.</div>'+
+    box+tl+'</div>';
+}
+function qPick(inp){var f=inp.files[0];if(!f)return;$('qDrop').className='drop sm has';$('qDrop').innerHTML='<span>✔ '+esc(f.name.length>34?f.name.slice(0,30)+'…':f.name)+'</span><small>Bấm để chọn ảnh khác</small>'}
+function qSend(ok){if(!ME)return;var note=($('qNote').value||'').trim(),f=ok?null:($('qFile').files[0]||null),r=ME.round;
+  if(!ok&&!note&&!f){err2('Bạn hãy ghi góp ý hoặc chọn ảnh muốn thay rồi bấm gửi.');$('qNote').focus();return}
+  err2('');busy(ok?'qOk':'qSend',true,f?'Đang tải ảnh lên…':'Đang gửi…');
+  prepImage(f,function(x){if(x===false){busy(ok?'qOk':'qSend',false);return}
+    var p={mssv:ME.mssv,a:AUTH,round:r,ok:ok,issues:f?['Muốn đổi ảnh']:[],note:note,info:{}};if(x){p.data=x.data;p.mime=x.mime}
+    call('submitFeedback',[p]).then(function(v){renderMe(v,FB_OKMSG(r,ok));var m=$('me');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})})
+    .catch(function(e){busy(ok?'qOk':'qSend',false);err2(e.message)})},function(m){err2(m)})}
 var GAL_TAG={frame:'Ảnh gắn khung',goc:'Ảnh đã chọn',studio:'Ảnh chụp studio'};
 /* Link Google Drive dán sẵn – mở thẳng ảnh khi web tải chậm (v2.7) */
 var LNK_TAG={folder:'📂 Thư mục ảnh của bạn (toàn bộ ảnh)',frame:'🖼️ Ảnh đã gắn khung',goc:'📷 Ảnh đã chọn / đã nộp'};
@@ -676,7 +717,7 @@ function pick(ok){if(ok&&$('oOk').classList.contains('off'))return;FB.ok=ok;$('o
   $('fixBox').style.display=ok?'none':'block';$('btnFb').disabled=false;$('fbHint').textContent=ok?'Bấm gửi để xác nhận với BTC.':'Chọn vấn đề, mô tả rồi bấm gửi.'}
 function loadPv(){var m=VF&&VF.m;
   call('preview',[VF.m,VF.a]).then(function(x){if(!VF||VF.m!==m||!$('pv'))return;
-    $('pv').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh của bạn" style="max-height:460px"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, ngành, học vị trên ảnh.':'Ảnh bạn đã chọn (BTC đang gắn khung).')+'</div>'
+    $('pv').innerHTML=x.img?'<img src="'+x.img+'" alt="Ảnh của bạn" style="max-height:460px"><div class="hint">'+(x.kind==='frame'?'Ảnh đã gắn khung – kiểm tra kỹ họ tên, khoa, học vị.trên ảnh.':'Ảnh bạn đã chọn (BTC đang gắn khung).')+'</div>'
       :'<div class="info" style="margin-top:0">BTC chưa có ảnh gắn khung của bạn. Bạn vẫn có thể góp ý về thông tin hoặc gửi ảnh muốn dùng.</div>'})
   .catch(function(){if($('pv'))$('pv').innerHTML='<div class="hint">Chưa tải được ảnh xem trước – bạn vẫn gửi góp ý bình thường.</div>'})}
 function okDone(v,msg,diff){VF.v=v;
