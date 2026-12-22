@@ -557,6 +557,7 @@ function loadMePhoto(){var m=ME&&ME.mssv;
 /* 21/12 (bản 2, anh Kiệt): ghi chú NGẮN + 1 ô ngay dưới ảnh để SV ghi góp ý và gửi ảnh khác (không phải sang mục khác) */
 function frameNote(v,e){
   var r=v.round||0;
+  if(v.noFb2&&(r===0)&&e.fb1[1]&&today()>dt(e.fb1[1]))return '<div class="fnote"><div class="fn ok">✅ Ảnh của bạn <b>đã được chốt</b> để trình chiếu tại lễ '+dd(e.ngayLe)+'. Khoa của bạn không có góp ý lần 2 – cảm ơn bạn nhiều nha!</div></div>';
   var tl='<div class="ftl">🗓 <b>Góp ý lần 1:</b> '+dd(e.fb1[0])+' – hết '+dd(e.fb1[1])+(r===1?' <span class="now">đang mở</span>':'')+
     ' · <b>Lần 2:</b> '+dd(e.fb2[0])+' – hết '+dd(e.fb2[1])+(r===2?' <span class="now">đang mở</span>':'')+
     ' · <b>Chốt & trình chiếu:</b> lễ '+dd(e.ngayLe)+'</div>';
@@ -657,6 +658,7 @@ function renderPane(){
   var v=VF.v;
   h+='<div class="vf">✔ Đã xác minh: <b>'+esc(v.name)+'</b> · '+esc(v.mssv)+'<button class="lnk" onclick="unverify()">Đổi người khác</button></div>';
   if(v.chot){$('flow').innerHTML=h+'<div class="okmsg">✅ Ảnh của bạn đã được chốt để trình chiếu tại lễ – không cần gửi thêm.</div>';return}
+  if(TAB==='fb2'&&v.noFb2){$('flow').innerHTML=h+'<div class="okmsg">✅ Khoa của bạn <b>không có góp ý lần 2</b> – ảnh đã được chốt để trình chiếu tại lễ. Cảm ơn bạn nhiều nha!</div>';return}
   if(up&&!v.canUpload){
     $('flow').innerHTML=h+'<div class="info">'+(v.studio||v.hasGoc?'📸 Bạn đã có ảnh chụp tại studio nên <b>không cần nộp online</b>. Muốn đổi ảnh? Gửi yêu cầu trong đợt góp ý lần 1 ('+dd(e.fb1[0])+').':'Bạn hiện không thể nộp ảnh online. Liên hệ '+esc(e.lienHe||'BTC')+'.')+'</div>'+
       '<div class="actions"><a class="btn ghost sm" href="#tra-cuu" onclick="toLook()">🔎 Xem ảnh & tiến độ của tôi</a></div>';return}
