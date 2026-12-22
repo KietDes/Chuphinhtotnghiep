@@ -519,6 +519,8 @@ function renderMe(v,msg){
   var h='<div class="who"><div><div class="n">'+esc(v.name)+'</div><div class="m">'+esc(v.mssv)+(v.lop?' · '+esc(v.lop):'')+' · '+esc(v.khoa)+'</div><div class="m">'+esc(v.hocvi||'')+(v.nganh?' · '+esc(v.nganh):'')+'</div>'+(v.onlineOnly?'<div class="m">📤 Khoa của bạn <b>không chụp tại studio</b> – nộp ảnh online trước hết <b>'+dd(PUB.ev.hanNop)+'</b>.</div>':v.lich?'<div class="m">📸 Lịch chụp của khoa: <b>'+esc(v.lich)+'</b></div>':'')+'</div><div><span class="badge">'+esc(v.status)+'</span></div></div>';
   h+='<div class="steps">'+STEPS.map(function(s,i){return '<div class="'+(i+1<v.step?'on':(i+1===v.step?'cur':''))+'"></div>'}).join('')+'</div><div class="slabels">'+STEPS.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>';
   if(msg)h+='<div class="okmsg">'+esc(msg)+'</div>';
+  // v2.8: phản hồi riêng của BTC (cột GHI CHÚ BTC ở sheet 📬) – vd. góp ý không làm được thì giải thích
+  if(v.btc&&v.btc.length)h+='<div class="dlinks" style="border-left-color:#B45309"><b>💌 BTC nhắn riêng cho bạn nè</b>'+v.btc.map(function(x){return '<div class="hint" style="margin-top:6px;white-space:pre-line">'+(x.loai?'<b>'+esc(x.loai)+'</b>'+(x.t?' ('+esc(x.t)+')':'')+': ':'')+esc(x.note)+'</div>'}).join('')+'</div>';
   if(v.imgKind)h+='<div class="photo" id="mePhoto"><div class="hint">Đang tải ảnh…</div></div>';
   if(v.hasFrame&&!v.chot)h+=frameNote(v,e);
   if(v.hasFrame||v.canGetGoc){h+='<div class="dl">'+(v.hasFrame?'<button class="btn sec sm" id="dlF" onclick="dl(\'frame\',\'dlF\')">⬇️ Tải ảnh đã gắn khung</button>':'')+(v.canGetGoc?'<button class="btn ghost sm" id="dlG" onclick="dl(\'goc\',\'dlG\')">⬇️ Tải ảnh gốc</button>':'')+'</div>'}
